@@ -16,12 +16,13 @@ const selectableProps = [
 
 const findByEmail = email => knex.select(selectableProps)
   .from(tableName)
-  .where({ email })
+  .whereRaw('LOWER(email) = ?', [email.toLowerCase()])
   .timeout(timeout);
 
 const findById = (id, email) => knex.select(selectableProps)
   .from(tableName)
-  .where({ id, email })
+  .where({ id })
+  .whereRaw('LOWER(email) = ?', [email.toLowerCase()])
   .timeout(timeout);
 
 const create = props => {
@@ -42,7 +43,8 @@ const create = props => {
 };
 
 const del = (id, email) => knex(tableName)
-  .where({ id, email })
+  .where({ id })
+  .whereRaw('LOWER(email) = ?', [email.toLowerCase()])
   .del();
 
 module.exports = {
