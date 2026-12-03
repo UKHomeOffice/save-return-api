@@ -36,7 +36,12 @@ const create = props => {
       .timeout(timeout);
   }
 
-  return knex.insert(props)
+  const data = {
+    ...props,
+    email: props.email.toLowerCase()
+  };
+
+  return knex.insert(data)
     .returning(selectableProps)
     .into(tableName)
     .timeout(timeout);
