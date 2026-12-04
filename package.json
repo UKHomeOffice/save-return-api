@@ -15,8 +15,7 @@
   "dependencies": {
     "body-parser": "^2.2.1",
     "express": "^5.2.1",
-    "jquery": "^3.7.1",
-    "knex": "^2.5.1",
+    "knex": "^3.3.0",
     "morgan": "^1.12.1",
     "ms-schema": "^1.6.3"
   },
