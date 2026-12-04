@@ -4,7 +4,7 @@
   "description": "An API for save and return for recordsin a SQL database",
   "main": "index.js",
   "engines": {
-    "node": ">=24.22.3 <25.0.0"
+    "node": ">=24.23.0 <25.0.0"
   },
   "scripts": {
     "start": "node ./server",
