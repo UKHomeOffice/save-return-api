@@ -7,6 +7,7 @@ const tableName = config.tableName;
 const knex = require('knex')(knexfileConfig);
 
 const timeout = 1000;
+const emailWhereClause = 'LOWER(email) = ?';
 const selectableProps = [
   'id',
   'session',
@@ -16,13 +17,13 @@ const selectableProps = [
 
 const findByEmail = email => knex.select(selectableProps)
   .from(tableName)
-  .whereRaw('LOWER(email) = ?', [email.toLowerCase()])
+  .whereRaw(emailWhereClause, [email.toLowerCase()])
   .timeout(timeout);
 
 const findById = (id, email) => knex.select(selectableProps)
   .from(tableName)
   .where({ id })
-  .whereRaw('LOWER(email) = ?', [email.toLowerCase()])
+  .whereRaw(emailWhereClause, [email.toLowerCase()])
   .timeout(timeout);
 
 const create = props => {
@@ -49,7 +50,7 @@ const create = props => {
 
 const del = (id, email) => knex(tableName)
   .where({ id })
-  .whereRaw('LOWER(email) = ?', [email.toLowerCase()])
+  .whereRaw(emailWhereClause, [email.toLowerCase()])
   .del();
 
 module.exports = {
