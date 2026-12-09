@@ -28,4 +28,4 @@ COPY --from=builder --chown=999:998 /app/. /app
 
 USER 999
 
-CMD yarn run alerts
+CMD yarn start
